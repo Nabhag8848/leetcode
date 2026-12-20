@@ -49,7 +49,7 @@ different content, the script stops instead of overwriting either copy.
 ## Automatic sync
 
 The [Sync LeetCode submissions](.github/workflows/sync-leetcode.yml) GitHub
-Actions workflow checks for new accepted Go submissions every 15 minutes. If
+Actions workflow checks for new accepted Go submissions once per day. If
 the export changes the repository, the workflow updates an
 `automation/leetcode-sync` branch and opens a pull request against the default
 branch. After every export step succeeds, the workflow squash-merges its own

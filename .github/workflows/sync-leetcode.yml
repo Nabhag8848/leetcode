@@ -2,8 +2,8 @@ name: Sync LeetCode submissions
 
 on:
   schedule:
-    # GitHub Actions uses UTC. Poll every 15 minutes, away from the top of the hour.
-    - cron: "7,22,37,52 * * * *"
+    # GitHub Actions uses UTC. Run once daily, away from the top of the hour.
+    - cron: "7 0 * * *"
   workflow_dispatch:
 
 permissions:
