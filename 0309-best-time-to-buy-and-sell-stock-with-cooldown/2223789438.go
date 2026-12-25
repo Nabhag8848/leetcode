@@ -1,0 +1,23 @@
+func maxProfit(prices []int) int {
+    n := len(prices)
+    memo := make([][]int, n + 2)
+    for row := range memo {
+        memo[row] = make([]int, 2)
+    }
+
+    for index := n - 1; index >=0; index-- {
+        for buy := range 2 {
+            if buy == 1 {
+                take := -prices[index] + memo[index + 1][0]
+                notTake := memo[index + 1][1]
+                memo[index][buy] = max(take, notTake)
+            } else {
+                take := prices[index] + memo[index + 2][1]
+                notTake := memo[index + 1][0] 
+                memo[index][buy] = max(take, notTake)
+            }
+        }
+    }
+
+    return memo[0][1]
+}
